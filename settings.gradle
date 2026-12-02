@@ -5,7 +5,7 @@ pluginManagement {
 }
 
 plugins {
-    id 'co.com.bancolombia.cleanArchitecture.settings' version '5.0.0-beta1'
+    id 'co.com.bancolombia.cleanArchitecture.settings' version '5.0.2'
 }
 
 rootProject.name = 'proyecto_crediYa'

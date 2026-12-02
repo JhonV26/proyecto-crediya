@@ -1,7 +1,12 @@
 package co.com.bancolombia.jpa;
 
+import co.com.bancolombia.jpa.entity.UsuarioEntity;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.data.repository.query.QueryByExampleExecutor;
 
-public interface JPARepository extends CrudRepository<Object/* change for adapter model */, String>, QueryByExampleExecutor<Object/* change for adapter model */> {
+/**
+ * Repositorio Spring Data JPA para operaciones sobre {@link UsuarioEntity}.
+ */
+public interface JPARepository extends CrudRepository<UsuarioEntity, Long>, QueryByExampleExecutor<UsuarioEntity> {
+    boolean existsByCorreoElectronicoIgnoreCase(String correoElectronico);
 }
