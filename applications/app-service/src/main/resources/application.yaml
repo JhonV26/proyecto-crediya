@@ -1,23 +1,27 @@
 server:
   port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      enabled: true
+      force: true
 spring:
   application:
-    name: "proyecto_crediYa"
+    name: "autenticacion-service"
+  config:
+    import: "optional:classpath:application-local.yaml"
   devtools:
     add-properties: false
-  h2:
-    console:
-      enabled: true
-      path: "/h2"
   profiles:
     include: null
   datasource:
-    url: "jdbc:h2:mem:test"
-    username: "sa"
-    password: ""
-    driverClassName: "org.h2.Driver"
+    url: "${DB_URL:jdbc:mysql://localhost:3306/crediya_autenticacion?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=America/Bogota}"
+    username: "${DB_USERNAME:root}"
+    password: "${DB_PASSWORD:}"
+    driverClassName: "com.mysql.cj.jdbc.Driver"
   jpa:
-    databasePlatform: "org.hibernate.dialect.H2Dialect"
+    databasePlatform: "org.hibernate.dialect.MySQLDialect"
+    open-in-view: false
 management:
   endpoints:
     web:
